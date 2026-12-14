@@ -63,7 +63,7 @@ function Veg() {
 
   return (
     <>
-      <ToastContainer position="bottom-center" autoClose={2000} />
+      <ToastContainer position="top-right" autoClose={2000} />
 
       <div className="yumm-veg">
         {/* Hero Banner (Matches .yumm-hero in Home.jsx) */}

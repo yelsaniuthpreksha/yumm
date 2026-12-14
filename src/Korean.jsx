@@ -50,7 +50,7 @@ function Korean() {
 
   return (
     <>
-      <ToastContainer position="bottom-center" autoClose={2000} />
+      <ToastContainer position="top-right" autoClose={2000} />
 
       <div className="korean-page">
         <section className="kr-hero">

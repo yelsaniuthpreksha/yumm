@@ -53,7 +53,7 @@ function NonVeg() {
 
   return (
     <>
-      <ToastContainer position="bottom-center" autoClose={2000} />
+      <ToastContainer position="top-right" autoClose={2000} />
 
       <div className="nonveg-page">
         <section className="nv-hero">

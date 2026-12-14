@@ -1,43 +1,74 @@
-/* NonVeg.css */
+
+/* =====================================
+   NON VEG CSS - FULL SCREEN LAYOUT
+===================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-.nonveg-page {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 24px 20px 60px;
-  color: #1c1c1c;
+* {
+  box-sizing: border-box;
 }
 
-/* Hero Section - Matches .yumm-hero */
+html {
+  width: 100%;
+  scroll-behavior: smooth;
+}
+
+.nonveg-page {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  color: #1c1c1c;
+  overflow: hidden;
+}
+
+/* =====================================
+   HERO SECTION - FULL SCREEN
+===================================== */
+
 .nv-hero {
-  background: linear-gradient(135deg, #fff5ec 0%, #ffe4cc 100%);
-  border-radius: 24px;
-  padding: 44px 48px;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #fff5ec 0%,
+    #ffe4cc 100%
+  );
+
+  border-radius: 0;
+  padding: 70px 8%;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
-  gap: 36px;
-  margin-bottom: 48px;
+  gap: 55px;
+  margin-bottom: 0;
+}
+
+.nv-hero > div {
+  width: 100%;
 }
 
 .nv-label {
   display: inline-block;
   background: #ffffff;
   color: #e63946;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
-  padding: 6px 14px;
+  padding: 9px 18px;
   border-radius: 999px;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
   box-shadow: 0 2px 8px rgba(230, 57, 70, 0.14);
 }
 
 .nv-hero h1 {
-  font-size: 40px;
+  font-size: clamp(42px, 5vw, 70px);
   font-weight: 800;
-  line-height: 1.18;
-  margin: 0 0 14px;
+  line-height: 1.15;
+  margin: 0 0 22px;
+  letter-spacing: -2px;
 }
 
 .nv-hero h1 span {
@@ -45,12 +76,16 @@
 }
 
 .nv-hero p {
-  font-size: 15px;
+  font-size: 17px;
   color: #535665;
-  line-height: 1.6;
-  margin: 0 0 26px;
-  max-width: 500px;
+  line-height: 1.8;
+  margin: 0 0 30px;
+  max-width: 600px;
 }
+
+/* =====================================
+   HERO BUTTON
+===================================== */
 
 .nv-btn {
   display: inline-block;
@@ -58,29 +93,45 @@
   background: #fc8019;
   color: #ffffff;
   font-weight: 700;
-  font-size: 14px;
-  padding: 13px 24px;
+  font-size: 15px;
+  padding: 15px 30px;
   border-radius: 12px;
   box-shadow: 0 8px 20px rgba(252, 128, 25, 0.25);
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: 0.3s ease;
 }
 
 .nv-btn:hover {
   background: #e56d0c;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(252, 128, 25, 0.3);
 }
+
+/* =====================================
+   HERO IMAGE
+===================================== */
 
 .nv-hero img {
   width: 100%;
-  height: 300px;
+  height: 540px;
   object-fit: cover;
-  border-radius: 20px;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12);
+  display: block;
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s ease;
 }
 
-/* Menu Section Heading */
+.nv-hero img:hover {
+  transform: scale(1.025);
+}
+
+/* =====================================
+   MENU SECTION
+===================================== */
+
 .nv-menu {
-  margin-bottom: 48px;
+  width: 100%;
+  padding: 85px 8%;
+  margin-bottom: 0;
   scroll-margin-top: 90px;
 }
 
@@ -89,68 +140,80 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 35px;
   flex-wrap: wrap;
 }
 
 .nv-title > div > span {
   display: inline-block;
   color: #fc8019;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 1px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .nv-title h2 {
-  font-size: 26px;
+  font-size: clamp(27px, 3vw, 38px);
   font-weight: 800;
   margin: 0;
 }
 
 .nv-title p {
-  font-size: 14px;
+  font-size: 15px;
   color: #686b78;
-  margin: 4px 0 0;
+  margin: 8px 0 0;
 }
 
 .nv-count {
   background: #fff5ec;
   color: #fc8019;
   border: 1px solid #ffd8b8;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
-  padding: 7px 14px;
+  padding: 9px 18px;
   border-radius: 999px;
 }
 
-/* Dish Grid - Matches .yumm-rest-grid */
+/* =====================================
+   FOOD GRID - 4 COLUMNS
+===================================== */
+
 .nv-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-  gap: 24px;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
 }
+
+/* =====================================
+   FOOD CARDS
+===================================== */
 
 .nv-card {
   background: #ffffff;
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
   border: 1px solid #f0f0f5;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .nv-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.09);
+  transform: translateY(-7px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
 }
 
-/* Image & Non-Veg Badge */
+/* =====================================
+   FOOD IMAGE
+===================================== */
+
 .nv-image {
   position: relative;
-  height: 180px;
+  width: 100%;
+  height: 220px;
   overflow: hidden;
 }
 
@@ -159,29 +222,32 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.35s ease;
+  transition: transform 0.4s ease;
 }
 
 .nv-card:hover .nv-image img {
-  transform: scale(1.06);
+  transform: scale(1.07);
 }
 
 .nv-image span {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 13px;
+  left: 13px;
   background: rgba(255, 255, 255, 0.96);
   color: #d92d20;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
-  padding: 4px 9px;
-  border-radius: 6px;
+  padding: 6px 10px;
+  border-radius: 7px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
-/* Card Info */
+/* =====================================
+   FOOD DETAILS
+===================================== */
+
 .nv-info {
-  padding: 15px 16px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -196,9 +262,9 @@
 
 .nv-name h3 {
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 800;
   margin: 0;
-  line-height: 1.3;
+  line-height: 1.4;
   color: #1c1c1c;
 }
 
@@ -207,7 +273,7 @@
   color: #ffffff;
   font-size: 11px;
   font-weight: 700;
-  padding: 2px 7px;
+  padding: 4px 7px;
   border-radius: 5px;
   white-space: nowrap;
 }
@@ -215,22 +281,26 @@
 .nv-info > p {
   font-size: 13px;
   color: #686b78;
-  line-height: 1.45;
-  margin: 6px 0 16px;
+  line-height: 1.6;
+  margin: 10px 0 16px;
   flex-grow: 1;
 }
 
-/* Price & Add Button Row */
+/* =====================================
+   PRICE AND ADD BUTTON
+===================================== */
+
 .nv-bottom {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 12px;
+  padding-top: 15px;
   border-top: 1px solid #f0f0f5;
+  gap: 10px;
 }
 
 .nv-bottom strong {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 800;
   color: #1c1c1c;
 }
@@ -242,34 +312,44 @@
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
-  padding: 9px 16px;
+  padding: 11px 17px;
   border-radius: 10px;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.15s ease;
+  transition: 0.2s ease;
 }
 
 .nv-bottom button:hover {
   background: #e56d0c;
+  transform: translateY(-2px);
 }
 
 .nv-bottom button:active {
   transform: scale(0.97);
 }
 
-/* Footer Banner - Matches .yumm-about-banner */
+/* =====================================
+   FOOTER BANNER
+===================================== */
+
 .nv-footer {
-  background: #ffffff;
-  border: 1px solid #eceef2;
+  width: 84%;
+  margin: 20px auto 85px;
+  background: linear-gradient(
+    135deg,
+    #fff5ec,
+    #ffe4cc
+  );
+  border: 1px solid #ffd8b8;
   border-radius: 22px;
-  padding: 36px 24px;
+  padding: 55px 30px;
   text-align: center;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
 }
 
 .nv-footer h2 {
-  font-size: 26px;
+  font-size: clamp(25px, 3vw, 36px);
   font-weight: 800;
-  margin: 0 0 6px;
+  margin: 0 0 12px;
 }
 
 .nv-footer h2 span {
@@ -277,19 +357,212 @@
 }
 
 .nv-footer p {
-  font-size: 13px;
+  font-size: 14px;
   color: #686b78;
-  margin: 4px 0;
+  margin: 8px 0;
+  line-height: 1.7;
 }
 
-/* Responsive */
-@media (max-width: 900px) {
+/* =====================================
+   LARGE DESKTOP
+===================================== */
+
+@media (min-width: 1500px) {
+
   .nv-hero {
+    padding-left: 10%;
+    padding-right: 10%;
+  }
+
+  .nv-hero img {
+    height: 620px;
+  }
+
+  .nv-menu {
+    padding-left: 10%;
+    padding-right: 10%;
+  }
+
+  .nv-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .nv-image {
+    height: 250px;
+  }
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1100px) {
+
+  .nv-hero {
+    padding: 60px 5%;
+    gap: 35px;
+  }
+
+  .nv-hero h1 {
+    font-size: 44px;
+  }
+
+  .nv-hero img {
+    height: 400px;
+  }
+
+  .nv-menu {
+    padding: 65px 5%;
+  }
+
+  .nv-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .nv-image {
+    height: 190px;
+  }
+}
+
+/* =====================================
+   SMALL TABLET
+===================================== */
+
+@media (max-width: 768px) {
+
+  .nv-hero {
+    min-height: auto;
     grid-template-columns: 1fr;
-    padding: 32px 24px;
+    padding: 55px 6%;
+    text-align: center;
+    gap: 35px;
+  }
+
+  .nv-hero h1 {
+    font-size: 39px;
+    letter-spacing: -1px;
+  }
+
+  .nv-hero p {
+    font-size: 14px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .nv-hero img {
+    height: 330px;
+    border-radius: 20px;
+  }
+
+  .nv-menu {
+    padding: 55px 6%;
+  }
+
+  .nv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .nv-image {
+    height: 190px;
+  }
+
+  .nv-info {
+    padding: 15px;
+  }
+
+  .nv-name h3 {
+    font-size: 15px;
+  }
+
+  .nv-info > p {
+    font-size: 12px;
+  }
+
+  .nv-footer {
+    width: 88%;
+    padding: 40px 22px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+
+  .nv-hero {
+    padding: 45px 5%;
   }
 
   .nv-hero h1 {
     font-size: 32px;
+  }
+
+  .nv-hero p {
+    font-size: 13px;
+  }
+
+  .nv-btn {
+    font-size: 13px;
+    padding: 12px 22px;
+  }
+
+  .nv-hero img {
+    height: 250px;
+  }
+
+  .nv-menu {
+    padding: 45px 5%;
+  }
+
+  .nv-title {
+    align-items: flex-start;
+  }
+
+  .nv-title h2 {
+    font-size: 24px;
+  }
+
+  .nv-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .nv-image {
+    height: 230px;
+  }
+
+  .nv-info {
+    padding: 18px;
+  }
+
+  .nv-name h3 {
+    font-size: 17px;
+  }
+
+  .nv-footer {
+    width: 90%;
+    margin: 15px auto 50px;
+    padding: 35px 20px;
+  }
+
+  .nv-footer h2 {
+    font-size: 24px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .nonveg-page *,
+  .nonveg-page *::before,
+  .nonveg-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

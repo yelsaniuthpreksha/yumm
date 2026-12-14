@@ -1,42 +1,87 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-.yumm-home {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 24px 20px 60px;
-  color: #1c1c1c;
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* Hero Section */
+html {
+  width: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.yumm-home {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  color: #1c1c1c;
+  overflow: hidden;
+}
+
+/* =====================================
+   HERO SECTION - FULL SCREEN
+===================================== */
+
 .yumm-hero {
-  background: linear-gradient(135deg, #fff5ec 0%, #ffe4cc 100%);
-  border-radius: 24px;
-  padding: 44px 48px;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #fff5ec 0%,
+    #ffe4cc 100%
+  );
+
+  border-radius: 0;
+  padding: 70px 8%;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
-  gap: 36px;
-  margin-bottom: 48px;
+  gap: 60px;
+  margin-bottom: 0;
+}
+
+.yumm-hero-text {
+  width: 100%;
+  max-width: 700px;
 }
 
 .yumm-badge {
   display: inline-block;
   background: #ffffff;
   color: #fc8019;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
-  padding: 6px 14px;
+  padding: 9px 18px;
   border-radius: 999px;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
   box-shadow: 0 2px 8px rgba(252, 128, 25, 0.15);
 }
 
 .yumm-hero-text h1 {
-  font-size: 40px;
+  font-size: clamp(42px, 5vw, 72px);
   font-weight: 800;
-  line-height: 1.18;
-  margin-bottom: 14px;
+  line-height: 1.15;
+  margin-bottom: 22px;
+  letter-spacing: -2px;
 }
 
 .brand-highlight {
@@ -44,29 +89,36 @@
 }
 
 .yumm-hero-text p {
-  font-size: 15px;
+  font-size: 17px;
   color: #535665;
-  line-height: 1.6;
-  margin-bottom: 24px;
-  max-width: 500px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  max-width: 600px;
 }
+
+/* =====================================
+   SEARCH BOX
+===================================== */
 
 .yumm-search-box {
   display: flex;
+  width: 100%;
+  max-width: 600px;
   background: #ffffff;
-  padding: 6px;
-  border-radius: 14px;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
-  max-width: 500px;
+  padding: 8px;
+  border-radius: 15px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
 }
 
 .yumm-search-box input {
   flex: 1;
+  min-width: 0;
   border: none;
   outline: none;
-  padding: 10px 14px;
+  padding: 15px;
   font-size: 14px;
   font-family: inherit;
+  background: transparent;
 }
 
 .yumm-search-box button {
@@ -76,34 +128,39 @@
   font-family: inherit;
   font-weight: 700;
   font-size: 14px;
-  padding: 12px 22px;
+  padding: 15px 28px;
   border-radius: 10px;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: 0.3s ease;
 }
 
 .yumm-search-box button:hover {
   background: #e56d0c;
+  transform: translateY(-2px);
 }
 
+/* =====================================
+   QUICK PILLS
+===================================== */
+
 .yumm-quick-pills {
-  margin-top: 16px;
+  margin-top: 24px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  font-size: 13px;
+  gap: 12px;
+  font-size: 14px;
   color: #686b78;
 }
 
 .yumm-quick-pills a {
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.85);
+  background: #ffffff;
   color: #3d4152;
   font-weight: 600;
-  padding: 4px 12px;
+  padding: 9px 16px;
   border-radius: 999px;
-  transition: all 0.2s ease;
+  transition: 0.3s ease;
 }
 
 .yumm-quick-pills a:hover {
@@ -111,71 +168,102 @@
   color: #ffffff;
 }
 
-.yumm-hero-image img {
+/* =====================================
+   HERO IMAGE
+===================================== */
+
+.yumm-hero-image {
   width: 100%;
-  height: 300px;
-  object-fit: cover;
-  border-radius: 20px;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12);
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Section Headings */
+.yumm-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s ease;
+}
+
+.yumm-hero-image img:hover {
+  transform: scale(1.025);
+}
+
+/* =====================================
+   COMMON SECTIONS
+===================================== */
+
 .yumm-section {
-  margin-bottom: 48px;
+  width: 100%;
+  padding: 90px 8%;
+  margin-bottom: 0;
 }
 
 .section-heading {
-  margin-bottom: 22px;
+  margin-bottom: 40px;
+  text-align: center;
 }
 
 .section-heading h2 {
-  font-size: 24px;
+  font-size: clamp(28px, 3vw, 40px);
   font-weight: 800;
+  margin-bottom: 12px;
 }
 
 .section-heading p {
-  font-size: 14px;
+  font-size: 15px;
   color: #686b78;
-  margin-top: 4px;
 }
 
-/* Category Cards */
+/* =====================================
+   CATEGORY GRID
+===================================== */
+
 .yumm-category-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  width: 100%;
 }
 
 .yumm-cat-card {
   position: relative;
-  height: 230px;
-  border-radius: 18px;
+  height: 380px;
+  border-radius: 22px;
   overflow: hidden;
   text-decoration: none;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-  transition: transform 0.25s ease;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.09);
+  transition: transform 0.3s ease;
 }
 
 .yumm-cat-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-8px);
 }
 
 .yumm-cat-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s ease;
+  transition: transform 0.5s ease;
 }
 
 .yumm-cat-card:hover img {
-  transform: scale(1.08);
+  transform: scale(1.09);
 }
 
 .yumm-cat-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 12%, rgba(0, 0, 0, 0.12) 100%);
-  padding: 22px;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 10%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+  padding: 28px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -185,40 +273,51 @@
 .cat-badge {
   align-self: flex-start;
   background: #fc8019;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
-  padding: 4px 10px;
-  border-radius: 6px;
-  margin-bottom: 8px;
+  padding: 7px 13px;
+  border-radius: 7px;
+  margin-bottom: 12px;
 }
 
 .yumm-cat-overlay h3 {
-  font-size: 22px;
+  font-size: 27px;
   font-weight: 800;
+  margin-bottom: 6px;
 }
 
 .yumm-cat-overlay p {
-  font-size: 13px;
+  font-size: 14px;
   color: #e2e2e7;
-  margin-top: 3px;
 }
 
-/* Promo Banners */
+/* =====================================
+   PROMOTIONAL BANNERS
+===================================== */
+
 .yumm-promo-grid {
+  width: 100%;
+  padding: 20px 8% 90px;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  margin-bottom: 48px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  margin-bottom: 0;
 }
 
 .promo-card {
-  padding: 28px;
-  border-radius: 18px;
+  min-height: 260px;
+  padding: 38px;
+  border-radius: 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
   color: #ffffff;
+  transition: transform 0.3s ease;
+}
+
+.promo-card:hover {
+  transform: translateY(-6px);
 }
 
 .promo-card.orange {
@@ -230,21 +329,23 @@
 }
 
 .promo-tag {
-  font-size: 11px;
+  display: inline-block;
+  font-size: 12px;
   font-weight: 800;
   background: rgba(255, 255, 255, 0.2);
-  padding: 4px 8px;
-  border-radius: 5px;
+  padding: 7px 12px;
+  border-radius: 6px;
 }
 
 .promo-card h3 {
-  font-size: 20px;
+  font-size: 25px;
   font-weight: 800;
-  margin: 10px 0 4px;
+  margin: 15px 0 8px;
 }
 
 .promo-card p {
-  font-size: 13px;
+  font-size: 14px;
+  line-height: 1.6;
   opacity: 0.9;
 }
 
@@ -252,148 +353,84 @@
   text-decoration: none;
   background: #ffffff;
   color: #1c1c1c;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
-  padding: 11px 18px;
+  padding: 14px 22px;
   border-radius: 10px;
   white-space: nowrap;
-  transition: transform 0.2s ease;
+  transition: 0.3s ease;
 }
 
 .promo-btn:hover {
-  transform: scale(1.04);
+  background: #ffe4cc;
+  transform: scale(1.05);
 }
 
-/* Restaurant Cards */
-.yumm-rest-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-  gap: 24px;
-}
+/* =====================================
+   ABOUT US SECTION
+===================================== */
 
-.yumm-rest-card {
-  background: #ffffff;
-  border-radius: 16px;
-  overflow: hidden;
-  text-decoration: none;
-  color: inherit;
-  border: 1px solid #f0f0f5;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.yumm-rest-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.09);
-}
-
-.rest-img-wrapper {
-  position: relative;
-  height: 170px;
-  overflow: hidden;
-}
-
-.rest-img-wrapper img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.rest-offer-badge {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  background: #1b65d6;
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 800;
-  padding: 4px 9px;
-  border-radius: 6px;
-}
-
-.rest-details {
-  padding: 15px 16px;
-}
-
-.rest-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
-.rest-header h3 {
-  font-size: 17px;
-  font-weight: 700;
-}
-
-.rest-rating {
-  background: #1ba672;
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 5px;
-}
-
-.rest-cuisine {
-  font-size: 13px;
-  color: #686b78;
-  margin: 5px 0 8px;
-}
-
-.rest-time {
-  font-size: 12px;
-  font-weight: 600;
-  color: #3d4152;
-}
-
-/* About Us Banner */
 .yumm-about-banner {
+  width: 100%;
   background: #ffffff;
-  border: 1px solid #eceef2;
-  border-radius: 22px;
-  padding: 40px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+  border: none;
+  border-top: 1px solid #eceef2;
+  border-radius: 0;
+  padding: 90px 8%;
+  box-shadow: none;
+}
+
+.about-banner-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
 }
 
 .about-eyebrow {
   color: #fc8019;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
 }
 
 .about-banner-content h2 {
-  font-size: 28px;
+  font-size: clamp(30px, 4vw, 44px);
   font-weight: 800;
-  margin: 8px 0 12px;
+  margin: 15px 0;
 }
 
 .about-banner-content p {
-  font-size: 15px;
+  font-size: 16px;
   color: #535665;
-  max-width: 680px;
-  line-height: 1.6;
-  margin-bottom: 24px;
+  max-width: 800px;
+  line-height: 1.8;
+  margin: 0 auto 30px;
 }
 
 .about-metrics {
   display: flex;
-  gap: 40px;
-  margin-bottom: 26px;
+  justify-content: center;
+  gap: 100px;
+  margin-bottom: 35px;
   flex-wrap: wrap;
+}
+
+.about-metrics div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .about-metrics strong {
   display: block;
-  font-size: 24px;
+  font-size: 32px;
   font-weight: 800;
   color: #fc8019;
 }
 
 .about-metrics span {
-  font-size: 13px;
+  font-size: 14px;
   color: #686b78;
 }
 
@@ -404,23 +441,290 @@
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;
-  padding: 12px 24px;
+  padding: 15px 28px;
   border-radius: 10px;
-  transition: background 0.2s ease;
+  transition: 0.3s ease;
 }
 
 .about-cta-btn:hover {
   background: #fc8019;
+  transform: translateY(-3px);
 }
 
-/* Responsive */
-@media (max-width: 900px) {
+/* =====================================
+   LARGE DESKTOP SCREENS
+===================================== */
+
+@media (min-width: 1500px) {
   .yumm-hero {
-    grid-template-columns: 1fr;
-    padding: 32px 24px;
+    padding-left: 10%;
+    padding-right: 10%;
   }
-  .yumm-category-grid,
+
+  .yumm-hero-image {
+    height: 620px;
+  }
+
+  .yumm-section,
+  .yumm-promo-grid,
+  .yumm-about-banner {
+    padding-left: 10%;
+    padding-right: 10%;
+  }
+
+  .yumm-cat-card {
+    height: 430px;
+  }
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 1024px) {
+  .yumm-hero {
+    padding: 65px 5%;
+    gap: 35px;
+  }
+
+  .yumm-hero-text h1 {
+    font-size: 45px;
+  }
+
+  .yumm-hero-image {
+    height: 400px;
+  }
+
+  .yumm-section {
+    padding: 70px 5%;
+  }
+
+  .yumm-category-grid {
+    gap: 18px;
+  }
+
+  .yumm-cat-card {
+    height: 300px;
+  }
+
+  .yumm-cat-overlay h3 {
+    font-size: 22px;
+  }
+
+  .yumm-promo-grid {
+    padding: 20px 5% 70px;
+  }
+
+  .promo-card {
+    padding: 25px;
+  }
+
+  .about-metrics {
+    gap: 55px;
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+  .yumm-hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    padding: 55px 6%;
+    text-align: center;
+    gap: 35px;
+  }
+
+  .yumm-hero-text {
+    max-width: 100%;
+  }
+
+  .yumm-hero-text h1 {
+    font-size: 39px;
+    letter-spacing: -1px;
+  }
+
+  .yumm-hero-text p {
+    font-size: 14px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .yumm-search-box {
+    margin: 0 auto;
+  }
+
+  .yumm-search-box input {
+    font-size: 12px;
+    padding: 12px 8px;
+  }
+
+  .yumm-search-box button {
+    padding: 13px 15px;
+    font-size: 12px;
+  }
+
+  .yumm-quick-pills {
+    justify-content: center;
+  }
+
+  .yumm-hero-image {
+    height: 330px;
+  }
+
+  .yumm-hero-image img {
+    border-radius: 20px;
+  }
+
+  .yumm-section {
+    padding: 60px 6%;
+  }
+
+  .section-heading {
+    margin-bottom: 30px;
+  }
+
+  .yumm-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .yumm-cat-card {
+    height: 280px;
+  }
+
+  .yumm-cat-overlay {
+    padding: 16px;
+  }
+
+  .yumm-cat-overlay h3 {
+    font-size: 19px;
+  }
+
+  .yumm-cat-overlay p {
+    font-size: 12px;
+  }
+
   .yumm-promo-grid {
     grid-template-columns: 1fr;
+    padding: 15px 6% 60px;
+    gap: 18px;
+  }
+
+  .promo-card {
+    min-height: 220px;
+    padding: 25px;
+  }
+
+  .promo-card h3 {
+    font-size: 21px;
+  }
+
+  .yumm-about-banner {
+    padding: 65px 6%;
+  }
+
+  .about-banner-content h2 {
+    font-size: 30px;
+  }
+
+  .about-metrics {
+    gap: 35px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+  .yumm-hero {
+    padding: 45px 5%;
+  }
+
+  .yumm-hero-text h1 {
+    font-size: 32px;
+  }
+
+  .yumm-hero-text p {
+    font-size: 13px;
+  }
+
+  .yumm-search-box {
+    padding: 5px;
+  }
+
+  .yumm-search-box input {
+    font-size: 11px;
+  }
+
+  .yumm-search-box button {
+    padding: 12px 10px;
+    font-size: 11px;
+  }
+
+  .yumm-hero-image {
+    height: 250px;
+  }
+
+  .yumm-section {
+    padding: 50px 5%;
+  }
+
+  .yumm-category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .yumm-cat-card {
+    height: 280px;
+  }
+
+  .section-heading h2 {
+    font-size: 25px;
+  }
+
+  .promo-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .promo-card h3 {
+    font-size: 21px;
+  }
+
+  .about-banner-content h2 {
+    font-size: 26px;
+  }
+
+  .about-banner-content p {
+    font-size: 13px;
+  }
+
+  .about-metrics {
+    gap: 25px;
+  }
+
+  .about-metrics strong {
+    font-size: 24px;
+  }
+
+  .about-metrics span {
+    font-size: 12px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .yumm-home *,
+  .yumm-home *::before,
+  .yumm-home *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

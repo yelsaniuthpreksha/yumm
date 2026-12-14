@@ -45,7 +45,7 @@ function Cart() {
                     <button
                       onClick={() => {
                         dispatch(incrementCart(item));
-                        toast.success(`Product ${item.name} quantity increased by 1!`);
+                        toast.success(`${item.name} quantity increased `);
                       }}
                     >
                       +
@@ -54,9 +54,9 @@ function Cart() {
                     <button
                       onClick={() => {
                         dispatch(decreaseQty(item));
-                        toast.error(`Product ${item.name} quantity decreased by 1!`);
-                      }}
-                    >
+                        toast.error(` ${item.name} quantity decreased `);
+                      }}>
+                    
                       -
                     </button>
                   </div>
@@ -66,7 +66,7 @@ function Cart() {
                   </div>
 
                   {/* Remove Button */}
-                  <button onClick={() => {dispatch(removeFromCart(item));toast.error(`Product ${item.name} removed from cart successfully!`);}}>  
+                  <button onClick={() => {dispatch(removeFromCart(item));toast.error(`${item.name} removed from cart successfully!`);}}>  
                 Remove
               </button>
 
