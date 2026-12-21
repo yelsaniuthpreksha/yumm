@@ -1,0 +1,389 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* =====================================
+   GLOBAL
+===================================== */
+
+.signup-container * {
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* =====================================
+   SIGNUP BACKGROUND
+===================================== */
+
+.signup-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(
+    135deg,
+    #fff5ec 0%,
+    #ffe4cc 100%
+  );
+
+  padding: 60px 20px;
+}
+
+/* =====================================
+   SIGNUP CARD
+===================================== */
+
+.signup-card {
+  width: 100%;
+  max-width: 600px;
+
+  background: #ffffff;
+
+  padding: 40px 45px;
+
+  border-radius: 22px;
+
+  box-shadow: 0 15px 45px rgba(252, 128, 25, 0.12);
+
+  border: 1px solid rgba(252, 128, 25, 0.10);
+
+  animation: signupFade 0.6s ease;
+}
+
+@keyframes signupFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   HEADING
+===================================== */
+
+.signup-card h2 {
+  text-align: center;
+
+  color: #1c1c1c;
+
+  font-size: 32px;
+  font-weight: 800;
+
+  letter-spacing: -1px;
+
+  margin-bottom: 10px;
+}
+
+.signup-subtitle {
+  text-align: center;
+
+  color: #686b78;
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  margin-bottom: 30px;
+}
+
+/* Orange heading highlight */
+
+.signup-card h2::after {
+  content: "";
+  display: block;
+
+  width: 55px;
+  height: 4px;
+
+  background: #fc8019;
+
+  border-radius: 10px;
+
+  margin: 12px auto 0;
+}
+
+/* =====================================
+   FORM GROUP
+===================================== */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+
+  margin-bottom: 19px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 700;
+
+  color: #1c1c1c;
+
+  margin-bottom: 8px;
+}
+
+/* =====================================
+   INPUTS
+===================================== */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+
+  padding: 14px 15px;
+
+  border: 1px solid #e5e5e5;
+
+  border-radius: 10px;
+
+  background: #fffaf6;
+
+  color: #1c1c1c;
+
+  font-size: 14px;
+
+  outline: none;
+
+  transition: all 0.3s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #a0a0a0;
+}
+
+/* Input Focus */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #fc8019;
+
+  background: #ffffff;
+
+  box-shadow: 0 0 0 3px rgba(252, 128, 25, 0.12);
+}
+
+/* Textarea */
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Select */
+
+.form-group select {
+  cursor: pointer;
+}
+
+/* =====================================
+   VALIDATION ERRORS
+===================================== */
+
+.error {
+  color: #e53935;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  margin-top: 6px;
+
+  display: block;
+}
+
+/* =====================================
+   TERMS AND CONDITIONS
+===================================== */
+
+.terms-group {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin: 20px 0 5px;
+}
+
+.terms-group input {
+  width: 17px;
+  height: 17px;
+
+  accent-color: #fc8019;
+
+  cursor: pointer;
+}
+
+.terms-group label {
+  color: #535665;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.button-group {
+  display: flex;
+
+  gap: 15px;
+
+  margin-top: 25px;
+}
+
+.button-group button {
+  flex: 1;
+
+  padding: 15px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+/* Register Button */
+
+.register-btn {
+  background: #fc8019;
+
+  color: #ffffff;
+
+  box-shadow: 0 6px 15px rgba(252, 128, 25, 0.22);
+}
+
+.register-btn:hover {
+  background: #e56d0c;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 9px 20px rgba(252, 128, 25, 0.3);
+}
+
+/* Reset Button */
+
+.reset-btn {
+  background: #fff0e3;
+
+  color: #fc8019;
+
+  border: 1px solid #ffd7b5 !important;
+}
+
+.reset-btn:hover {
+  background: #ffe4cc;
+
+  transform: translateY(-3px);
+}
+
+/* Button Active */
+
+.button-group button:active {
+  transform: scale(0.98);
+}
+
+/* =====================================
+   RESPONSIVE - TABLET
+===================================== */
+
+@media (max-width: 768px) {
+  .signup-container {
+    padding: 40px 20px;
+  }
+
+  .signup-card {
+    max-width: 550px;
+    padding: 35px 30px;
+  }
+
+  .signup-card h2 {
+    font-size: 28px;
+  }
+}
+
+/* =====================================
+   RESPONSIVE - MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+  .signup-container {
+    padding: 25px 14px;
+    align-items: flex-start;
+  }
+
+  .signup-card {
+    padding: 28px 20px;
+    border-radius: 17px;
+  }
+
+  .signup-card h2 {
+    font-size: 25px;
+  }
+
+  .signup-subtitle {
+    font-size: 12px;
+    margin-bottom: 25px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 12px;
+    font-size: 13px;
+  }
+
+  .button-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .button-group button {
+    padding: 14px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 350px) {
+  .signup-card {
+    padding: 22px 15px;
+  }
+
+  .signup-card h2 {
+    font-size: 22px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .signup-card,
+  .signup-container * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

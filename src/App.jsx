@@ -10,6 +10,7 @@ import NonVeg from "./NonVeg";
 import Korean from "./Korean";
 import AboutUs from "./AboutUs";
 import Cart from "./Cart"; 
+import SignUp from "./SignUp";
 
 function App() {
   let cartItems = useSelector((globalState) => globalState.cart) || [];
@@ -29,6 +30,7 @@ function App() {
           <NavLink to="/nonveg" className="nav-btn">Non-Veg</NavLink>
           <NavLink to="/korean" className="nav-btn">Korean</NavLink>
           <NavLink to="/aboutus" className="nav-btn">About Us</NavLink>
+          <NavLink to="/signup" className="nav-btn">Sign Up</NavLink>
         </div>
 
         {/* Cart Button */}
@@ -44,6 +46,7 @@ function App() {
         <Route path="/korean" element={<Korean />} />
         <Route path="/aboutus" element={<AboutUs />} />
         <Route path="/cart" element={<Cart cartItems={cartItems.length} />} />
+        <Route path="/signup" element={<SignUp />} />
       </Routes>
     </BrowserRouter>
   );
