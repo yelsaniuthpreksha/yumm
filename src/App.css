@@ -1,130 +1,349 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: #ffffff;
+  color: #1c1c1c;
+}
+
+/* =====================================
+   NAVBAR
+===================================== */
 
 .navbar {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
   width: 100%;
-  box-sizing: border-box;
-  margin: 0;
-  padding: 14px 32px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid #eceef2;
-  border-radius: 0;
-  box-shadow: 0 4px 16px rgba(28, 28, 28, 0.05);
+  min-height: 82px;
+  padding: 15px 8%;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 25px;
+
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
-/* Brand Name: Yumm!! */
+/* =====================================
+   BRAND LOGO
+===================================== */
+
 .nav-brand {
   text-decoration: none;
-  font-size: 26px;
-  font-weight: 800;
   color: #1c1c1c;
-  letter-spacing: -0.6px;
-  display: inline-flex;
-  align-items: center;
-  padding-right: 8px;
-  transition: transform 0.2s ease;
+
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+
+  white-space: nowrap;
+  transition: 0.3s ease;
 }
 
 .nav-brand span {
   color: #fc8019;
-  font-style: italic;
-  margin-left: 1px;
 }
 
 .nav-brand:hover {
-  transform: scale(1.03);
+  transform: scale(1.05);
 }
 
-/* Center Menu Bar Buttons Container */
+/* =====================================
+   NAVIGATION LINKS
+===================================== */
+
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
 
-/* Menu Bar Buttons */
 .nav-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   text-decoration: none;
+  color: #535665;
+
   font-size: 14px;
   font-weight: 700;
-  color: #3d4152;
-  background: #f8f9fa;
-  border: 1px solid #eceef2;
-  padding: 9px 18px;
-  border-radius: 11px;
-  cursor: pointer;
-  user-select: none;
-  transition: all 0.18s ease;
+
+  padding: 11px 15px;
+  border-radius: 10px;
+
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+
+.nav-btn:hover {
+  color: #fc8019;
+  background: #fff5ec;
+  transform: translateY(-2px);
+}
+
+/* Active Page */
+
+.nav-btn.active {
+  color: #fc8019;
+  background: #fff1e5;
+}
+
+/* =====================================
+   LOGIN LINK
+===================================== */
+
+.nav-link {
+  text-decoration: none;
+  color: #535665;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  padding: 11px 16px;
+  border-radius: 10px;
+
+  transition: 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #fc8019;
+  background: #fff5ec;
+}
+
+/* =====================================
+   SIGN UP LINK
+===================================== */
+
+.nav-links a[href="/signup"] {
+  background: #fc8019;
+  color: #ffffff;
+
+  padding: 11px 19px;
+  border-radius: 10px;
+
+  box-shadow: 0 4px 12px rgba(252, 128, 25, 0.18);
+}
+
+.nav-links a[href="/signup"]:hover {
+  background: #e56d0c;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* =====================================
+   WELCOME USER
+===================================== */
+
+.nav-links span {
+  color: #535665;
+  font-size: 13px;
+  font-weight: 700;
   white-space: nowrap;
 }
 
-.nav-btn:hover {
-  background: #fff5ec;
-  border-color: #ffd8b8;
+/* =====================================
+   LOGOUT BUTTON
+===================================== */
+
+.nav-links button {
+  border: none;
+  outline: none;
+
+  background: #fff1e5;
   color: #fc8019;
-  transform: translateY(-1px);
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+
+  padding: 11px 18px;
+  border-radius: 10px;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-.nav-btn:active {
-  transform: translateY(1px);
-}
-
-/* Active Page Button */
-.nav-btn.active {
+.nav-links button:hover {
   background: #fc8019;
-  border-color: #fc8019;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(252, 128, 25, 0.3);
+  transform: translateY(-2px);
 }
 
-/* Cart Button */
+/* =====================================
+   CART BUTTON
+===================================== */
+
 .nav-cart-btn {
-  background: #1c1c1c;
-  border-color: #1c1c1c;
-  color: #ffffff;
-  padding: 10px 20px;
-}
-
-.nav-cart-btn:hover,
-.nav-cart-btn.active {
   background: #fc8019;
-  border-color: #fc8019;
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(252, 128, 25, 0.3);
+  color: #ffffff !important;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  padding: 13px 22px;
+  border-radius: 12px;
+
+  white-space: nowrap;
+
+  box-shadow: 0 5px 15px rgba(252, 128, 25, 0.22);
+  transition: all 0.3s ease;
 }
 
-/* Mobile Responsive */
-@media (max-width: 860px) {
+.nav-cart-btn:hover {
+  background: #e56d0c;
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(252, 128, 25, 0.3);
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 1024px) {
+
   .navbar {
-    flex-wrap: wrap;
-    margin: 0;
-    padding: 12px 16px;
-    gap: 10px;
+    padding: 15px 4%;
+    gap: 12px;
+  }
+
+  .nav-brand {
+    font-size: 28px;
   }
 
   .nav-links {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    padding-top: 8px;
-    border-top: 1px solid #f0f0f5;
+    gap: 5px;
   }
 
-  .nav-btn {
+  .nav-btn,
+  .nav-link {
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  .nav-cart-btn {
+    font-size: 12px;
+    padding: 12px 15px;
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    padding: 15px 5%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .nav-brand {
+    font-size: 28px;
+  }
+
+  .nav-cart-btn {
+    padding: 10px 16px;
     font-size: 13px;
-    padding: 8px 13px;
+  }
+
+  .nav-links {
+    width: 100%;
+    order: 3;
+
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding-top: 12px;
+    border-top: 1px solid #f1f1f1;
+  }
+
+  .nav-btn,
+  .nav-link {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+
+  .nav-links span {
+    font-size: 12px;
+  }
+
+  .nav-links button {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+
+  .navbar {
+    padding: 13px 5%;
+  }
+
+  .nav-brand {
+    font-size: 25px;
+  }
+
+  .nav-cart-btn {
+    font-size: 12px;
+    padding: 10px 13px;
+  }
+
+  .nav-links {
+    gap: 6px;
+  }
+
+  .nav-btn,
+  .nav-link {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+
+  .nav-links button {
+    font-size: 11px;
+    padding: 8px 12px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+  outline: 2px solid #fc8019;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar *,
+  .navbar *::before,
+  .navbar *::after {
+    transition: none !important;
   }
 }
