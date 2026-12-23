@@ -1,3 +1,4 @@
+
 // Import React and useState hook.
 // useState is used to manage QR code visibility.
 import React, { useState } from "react";
@@ -30,7 +31,10 @@ import { QRCode } from "react-qr-code";
 
 // Import Toastify CSS for notification styling.
 import "react-toastify/dist/ReactToastify.css";
+
 import emailjs from "@emailjs/browser";
+import Swal from "sweetalert2";
+import confetti from "canvas-confetti";
 
 // Cart component:
 // This component displays cart items, quantities, total price
@@ -42,13 +46,11 @@ function Cart() {
   // We use dispatch() to send cart actions to Redux.
   const dispatch = useDispatch();
 
-
   // useState hook:
   // showQR stores whether the payment QR code should be displayed.
   // Initially false means the QR code is hidden.
   // setShowQR is used to change QR code visibility.
   const [showQR, setShowQR] = useState(false);
-
 
   // useSelector hook:
   // Accesses the cart data from the Redux store.
@@ -61,7 +63,6 @@ function Cart() {
     (state) => state.cart.items || state.cart || []
   );
 
-
   // reduce() method:
   // Calculates the total price of all cart items.
   // sum stores the running total.
@@ -72,7 +73,6 @@ function Cart() {
     (sum, item) => sum + item.price * (item.quantity || 1),
     0
   );
-
 
   // handlePlaceOrder function:
   // Executes when the user clicks the Place Order button.
@@ -85,7 +85,6 @@ function Cart() {
       toast.error("Your cart is empty!");
 
       // Stop the function execution.
-      
       return;
     }
 
@@ -95,7 +94,6 @@ function Cart() {
     // Display a success notification.
     toast.success("Order initiated! Scan QR code to pay.");
   };
-
 
   // handleClearCart function:
   // Executes when the user clicks the Clear Cart button.
@@ -111,39 +109,105 @@ function Cart() {
     // Display an error notification.
     toast.error("All products removed from cart successfully!");
   };
-   const shippingCharge = totalCost * 0.05;
+
+  const shippingCharge = totalCost * 0.05;
   const tax = totalCost * 0.15;
   const handlingCharge = 20;
 
- const [customerEmail, setCustomerEmail] = useState("");
- const templateParams = {
-    order_id: "ORDER123",
-    orders: cartItems.map((item) => ({
-      name: item.name,
-      price: (item.price * item.quantity).toFixed(2),
-      units: item.quantity,
-    })),
-    cost: {
-      shipping: shippingCharge.toFixed(2),
-      tax: tax.toFixed(2),
-      handling: handlingCharge.toFixed(2),
-      total: totalCost.toFixed(2),
-    },
-    email: customerEmail,
-  };
+  const [customerEmail, setCustomerEmail] = useState("");
 
- let handleCheckout = () => {
+  // handleCheckout function:
+  // Executes when the user clicks Checkout & Send Email.
+  const handleCheckout = () => {
+
+    // Check whether the cart is empty.
+    if (cartItems.length === 0) {
+      toast.error("Your cart is empty!");
+      return;
+    }
+
+    // Check whether the customer email is entered.
+    if (!customerEmail.trim()) {
+      toast.error("Please enter your email address!");
+      return;
+    }
+
+    // Generate a random order ID for every checkout.
+    const templateParams = {
+      order_id: `ORDER${Math.floor(Math.random() * 900000 + 100000)}`,
+
+      orders: cartItems.map((item) => ({
+        name: item.name,
+        price: (item.price * (item.quantity || 1)).toFixed(2),
+        units: item.quantity || 1,
+      })),
+
+      cost: {
+        shipping: shippingCharge.toFixed(2),
+        tax: tax.toFixed(2),
+        handling: handlingCharge.toFixed(2),
+        total: totalCost.toFixed(2),
+      },
+
+      email: customerEmail,
+    };
+
+    // Send order confirmation email using EmailJS.
     emailjs
       .send(
         "service_z9f4p9m",
         "template_mshaw7n",
         templateParams,
-        "cFc9_YtnQMu0zF2JW",
+        "cFc9_YtnQMu0zF2JW"
       )
-      .then(() => {alert("✅ Email sent successfully");})
-     .catch((error) => {alert("❌ Email sending failed:", error);});
+
+      // Execute when the email is successfully sent.
+      .then(() => {
+
+        // Display successful order confirmation.
+        Swal.fire({
+          icon: "success",
+
+          title: "✅ Order Placed!",
+
+          text: `Your order has been placed successfully.\nOrder ID: ${templateParams.order_id}`,
+
+          showConfirmButton: true,
+          confirmButtonText: "Track Order",
+          confirmButtonColor: "#2563eb",
+
+          showCancelButton: true,
+          cancelButtonText: "Close",
+          cancelButtonColor: "#ef4444",
+
+          timer: 3000,
+          timerProgressBar: true,
+
+        }).then((result) => {
+
+          // Display confetti when the user clicks Track Order.
+          if (result.isConfirmed) {
+            confetti({
+              particleCount: 300,
+              spread: 120,
+            });
+          }
+
+        });
+
+      })
+
+      // Execute when email sending fails.
+      .catch((error) => {
+        console.error("Email sending failed:", error);
+
+        Swal.fire({
+          icon: "error",
+          title: "Email Sending Failed!",
+          text: "Unable to send order confirmation. Please try again.",
+        });
+      });
   };
- 
 
   // JSX:
   // Defines the structure and content displayed on the Cart page.
@@ -152,20 +216,16 @@ function Cart() {
     // Main container for the complete Cart page.
     <div className="cart-container">
 
-
       {/* Display the total amount of all cart items. */}
       <h1>The Total Amount: ₹{totalCost}</h1>
 
-
       {/* Display the number of food items in the cart. */}
       <h2>Your Cart ({cartItems.length} items)</h2>
-
 
       {/* ToastContainer:
           Displays success and error notification messages.
           autoClose={5000} means notifications disappear after 5 seconds. */}
       <ToastContainer position="top-right" autoClose={5000} />
-
 
       {/* Conditional Rendering:
           If cartItems.length is 0, display the empty cart message.
@@ -189,11 +249,9 @@ function Cart() {
             Clear Cart
           </button>
 
-
           {/* Cart Items Section:
               Displays all food items added to the cart. */}
           <div className="cart-list">
-
 
             {/* map() method:
                 Loops through the cartItems array.
@@ -201,11 +259,9 @@ function Cart() {
                 Creates one cart card for each item. */}
             {cartItems.map((item) => {
 
-
               // Store the quantity of the current food item.
               // If quantity is not available, use 1 as the default value.
               const qty = item.quantity || 1;
-
 
               // Return the JSX for each cart item.
               return (
@@ -214,7 +270,6 @@ function Cart() {
                 // key={item.id} gives each cart item a unique React key.
                 <div className="cart-item" key={item.id}>
 
-
                   {/* Dish Image:
                       Displays the image of the selected food item. */}
                   <img
@@ -222,7 +277,6 @@ function Cart() {
                     alt={item.name}
                     className="cart-img"
                   />
-
 
                   {/* Dish Details:
                       Displays the food item name and price. */}
@@ -234,11 +288,9 @@ function Cart() {
 
                   </div>
 
-
                   {/* Quantity Controls:
                       Allows the user to increase or decrease item quantity. */}
                   <div className="cart-qty">
-
 
                     {/* Increment Button:
                         Increases the selected item's quantity by 1. */}
@@ -260,10 +312,8 @@ function Cart() {
                       +
                     </button>
 
-
                     {/* Display the current quantity of the food item. */}
                     <span>{qty}</span>
-
 
                     {/* Decrement Button:
                         Decreases the selected item's quantity by 1. */}
@@ -287,7 +337,6 @@ function Cart() {
 
                   </div>
 
-
                   {/* Item Total:
                       Calculates and displays the total price
                       of the current item based on its quantity. */}
@@ -298,7 +347,6 @@ function Cart() {
                     </strong>
 
                   </div>
-
 
                   {/* Remove Button:
                       Removes the selected food item completely from the cart. */}
@@ -328,15 +376,12 @@ function Cart() {
 
           </div>
 
-
           {/* Cart Footer:
               Displays the final total amount and Place Order button. */}
           <div className="cart-footer">
 
-
             {/* Display the total cost of all food items. */}
             <h3>Total Cost: ₹{totalCost}</h3>
-
 
             {/* Place Order Button:
                 Calls handlePlaceOrder when clicked.
@@ -350,7 +395,6 @@ function Cart() {
 
           </div>
 
-
           {/* QR Code Section:
               Conditional rendering using showQR.
               The payment section appears only when showQR is true. */}
@@ -358,21 +402,17 @@ function Cart() {
 
             <div className="payment-section">
 
-
               {/* Payment section heading. */}
               <h2>Complete Your Payment</h2>
-
 
               {/* Instructions for the user to scan the QR code. */}
               <p>
                 Scan the QR code using any UPI payment application.
               </p>
 
-
               {/* QR Code Container:
                   Displays the generated UPI payment QR code. */}
               <div className="qr-box">
-
 
                 {/* QRCode component:
                     Generates a QR code using the provided UPI payment URL.
@@ -390,13 +430,11 @@ function Cart() {
 
               </div>
 
-
               {/* Display the final payment amount.
                   toFixed(2) formats the amount to two decimal places. */}
               <h3>
                 Pay Amount: ₹{totalCost.toFixed(2)}
               </h3>
-
 
               {/* Display payment application instructions. */}
               <p className="payment-note">
@@ -410,8 +448,13 @@ function Cart() {
         </>
 
       )}
-<div>
-        <label> 📧 Enter your Gmail to receive order confirmation </label>
+
+      {/* Customer Email Input */}
+      <div>
+        <label>
+          📧 Enter your Gmail to receive order confirmation
+        </label>
+
         <input
           type="email"
           value={customerEmail}
@@ -419,13 +462,16 @@ function Cart() {
           placeholder="you@example.com"
         />
       </div>
-       <button onClick={handleCheckout}>✅ Checkout & Send Email</button>
- )
+
+      {/* Checkout Button */}
+      <button onClick={handleCheckout}>
+        ✅ Checkout & Send Email
+      </button>
+
     </div>
 
   );
 }
-
 
 // Export Cart component.
 // This allows App.js to import and display the Cart page.
