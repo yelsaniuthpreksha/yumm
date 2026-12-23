@@ -30,7 +30,7 @@ import { QRCode } from "react-qr-code";
 
 // Import Toastify CSS for notification styling.
 import "react-toastify/dist/ReactToastify.css";
-
+import emailjs from "@emailjs/browser";
 
 // Cart component:
 // This component displays cart items, quantities, total price
@@ -85,6 +85,7 @@ function Cart() {
       toast.error("Your cart is empty!");
 
       // Stop the function execution.
+      
       return;
     }
 
@@ -110,7 +111,39 @@ function Cart() {
     // Display an error notification.
     toast.error("All products removed from cart successfully!");
   };
+   const shippingCharge = totalCost * 0.05;
+  const tax = totalCost * 0.15;
+  const handlingCharge = 20;
 
+ const [customerEmail, setCustomerEmail] = useState("");
+ const templateParams = {
+    order_id: "ORDER123",
+    orders: cartItems.map((item) => ({
+      name: item.name,
+      price: (item.price * item.quantity).toFixed(2),
+      units: item.quantity,
+    })),
+    cost: {
+      shipping: shippingCharge.toFixed(2),
+      tax: tax.toFixed(2),
+      handling: handlingCharge.toFixed(2),
+      total: totalCost.toFixed(2),
+    },
+    email: customerEmail,
+  };
+
+ let handleCheckout = () => {
+    emailjs
+      .send(
+        "service_z9f4p9m",
+        "template_mshaw7n",
+        templateParams,
+        "cFc9_YtnQMu0zF2JW",
+      )
+      .then(() => {alert("✅ Email sent successfully");})
+     .catch((error) => {alert("❌ Email sending failed:", error);});
+  };
+ 
 
   // JSX:
   // Defines the structure and content displayed on the Cart page.
@@ -377,8 +410,19 @@ function Cart() {
         </>
 
       )}
-
+<div>
+        <label> 📧 Enter your Gmail to receive order confirmation </label>
+        <input
+          type="email"
+          value={customerEmail}
+          onChange={(e) => setCustomerEmail(e.target.value)}
+          placeholder="you@example.com"
+        />
+      </div>
+       <button onClick={handleCheckout}>✅ Checkout & Send Email</button>
+ )
     </div>
+
   );
 }
 

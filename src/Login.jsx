@@ -57,7 +57,7 @@ function Login() {
       localStorage.setItem("loggedInUser", JSON.stringify(validUser));
 
       // Navigate the user to the Home page after successful login
-      navigate("/Home");
+      navigate("/home");
 
       // Refresh the page to reload the application
       window.location.reload();
